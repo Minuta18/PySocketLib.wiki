@@ -3,3 +3,4 @@
 Visit this resources:
 
 - [Quick start](https://github.com/Minuta18/PySocketLib/wiki/Quick-start)
+- [TCPServer docs](https://github.com/Minuta18/PySocketLib/wiki/TCPServer-documentation)
