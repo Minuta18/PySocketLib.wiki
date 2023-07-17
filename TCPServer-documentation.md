@@ -1,50 +1,51 @@
 # TCPServer documentation 
 
 `TCPServer` - Socket server which works on TCP protocol
-![Image from wikipedia: https://en.wikipedia.org/wiki/Transmission_Control_Protocol#/media/File:TCP_CLOSE.svg](https://en.wikipedia.org/wiki/Transmission_Control_Protocol#/media/File:TCP_CLOSE.svg)
+
+![Image from wikipedia](https://en.wikipedia.org/wiki/Transmission_Control_Protocol#/media/File:TCP_CLOSE.svg)
 
 ## Method list
 
-### __init__(addr: tuple, package_size: int=1024)
+### `__init__(addr: tuple, package_size: int=1024)`
 Constructor. Args meaning:
-`addr` - tuple with addr and port. use use_ipv6=True, to use ipv6 protocol
-`package_size` - max number of bytes in one package 1024 by default
+- `addr` - tuple with addr and port. use use_ipv6=True, to use ipv6 protocol
+- `package_size` - max number of bytes in one package 1024 by default
 
-### __del__
+### `__del__`
 Destructor
 
-### _connect_client(sock: socket.socket) -> ConnectedTCPClient
+### `_connect_client(sock: socket.socket) -> ConnectedTCPClient`
 Connects client by socket. Args:
-`sock` - socket to connect
+`- sock` - socket to connect
 **Warning:** internal function
 
-### _disconnect_client(client: ConnectedTCPClient)
+### `_disconnect_client(client: ConnectedTCPClient)`
 Disconnects client. Args:
-`client` - connected client
+- `client` - connected client
 **Warning:** internal function
 
-### send(data: bytes, client: ConnectedTCPClient) -> Message
+### `send(data: bytes, client: ConnectedTCPClient) -> Message`
 Send information to connected client. Return message. Args:
-`data` - information to send
-`client` - connected client
+- `data` - information to send
+- `client` - connected client
 
-### proceed()
+### `proceed()`
 Updates server.
 
-### get_addr() -> tuple
+### `get_addr() -> tuple`
 Returns address and port.
 
-### get_messages() -> list[Message]
+### `get_messages() -> list[Message]`
 Returns list of all saved messages.
 
-### get_messages_from_clients() -> list[Message]
+### `get_messages_from_clients() -> list[Message]`
 Returns all saved messages sent to server
 
-### get_messages_from_server() -> list[Message]
+### `get_messages_from_server() -> list[Message]`
 Returns all saved messages sent to clients
 
-### clear_messages()
+### `clear_messages()`
 Removes saved messages
 
-### get_client_by_addr(addr: tuple) -> ConnectedTCPClient
+### `get_client_by_addr(addr: tuple) -> ConnectedTCPClient`
 Returns connected clients by given address
