@@ -13,30 +13,31 @@ Create files with following structure:
 
 ## Server
 First, create class `EchoServer`, which is overloading `TCPServer`:
+
 ```python
 from PySocketLib.Server import TCPServer
-from PySocketLib.Client import ConnectedClient
+from PySocketLib.Client import ConnectedClient, ConnectedTCPClient
 import socket
 
 class EchoServer(TCPServer):
-    def connect_client(self):
+    def on_connect(self, client: ConnectedTCPClient):
+        ...
+    
+    def on_disconnect(self, client: ConnectedTCPClient):
+        ...
+    
+    def on_send(self, data: bytes):
         ...
 
-    def disconnect_client(self):
-        ...
-
-    def on_receive(self):
-        ...
-
-    def on_send(self):
+    def on_receive(self, data: bytes):
         ...
 
 if __name__ == '__main__':
-    server = EchoServer(('', 3000))
+    server = EchoServer(('127.0.0.1', 3000))
     
-    while True:
-        server.proceed()
+    ...
 ```
+
 Methods:
 `connect_client` - Actions to do when client connects
 `disconnect_client` - Actions to do when client disconnects
@@ -46,86 +47,76 @@ Methods:
 Added some functionality:
 ```python
 from PySocketLib.Server import TCPServer
-from PySocketLib.Client import ConnectedClient
+from PySocketLib.Client import ConnectedClient, ConnectedTCPClient
 import socket
 
 class EchoServer(TCPServer):
-    client_messages = dict()
+   def on_connect(self, client: ConnectedClient):
+        print(f'Connected client {client.addr}')
+        return client
     
-    def connect_client(self, sock: socket.socket) -> ConnectedClient:
-        new_client = super().connect_client(sock)
-        print(f'[INFO] Connected client with address: {new_client.addr}')
-
-    def disconnect_client(self, client: ConnectedClient):
-        print(f'[INFO] Disconnect client with address: {client.addr}')
-        return super().disconnect_client(client)
-
-    def on_receive(self, data: bytes, client: ConnectedClient):
-        self.client_messages[client] = data
-        print(f'[INFO] Received {data}')
-        return super().on_receive(data, client)
+    def on_disconnect(self, client: ConnectedClient):
+        print(f'Disconnected client {client.addr}')
+        return client
     
-    def on_send(self, client: ConnectedClient):
-        message = self.client_messages.get(client)
-        if (message != None):
-            print(f'[INFO] Sent data {message}')
-            self.client_messages[client] = None
-            return message
-        else:
-            return b''
+    def on_send(self, data: bytes):
+        print(f'sent data: {data}')
+        return data
+
+    def on_receive(self, data: bytes):
+        print(f'received data: {data}')
+        return data
 
 if __name__ == '__main__':
-    server = EchoServer(('', 3000))
+    server = EchoServer(('127.0.0.1', 3000)) # Creating server on localhost, port - 3000
     
     while True:
-        server.proceed()
+        server.proceed() # Accepting last messages
+
+        for msg in server.get_messages_from_clients(): # Getting messages list
+            server.send(msg.content, server.get_client_by_addr(msg.from_)) # Replying to client
+
+        server.clear_messages() # Deleting messages list
 ```
 
 ## Client
+
 Let's create simple client, which input something from user and send it to server:
 
 ```python
-from PySocketLib.Client import Client
+from PySocketLib.Client import TCPClient
 
-class MyClient(Client):
-    def send(self, data: bytes):
-        data = input('You: ')
-
-        return super().send(data)
-    
+class TestClient(TCPClient):
     def on_receive(self, data: bytes):
-        print('Server: ' + str(data))
+        print('Server: ' + str(data)) # print server's output
 
         return super().on_receive(data)
     
 if __name__ == '__main__':
-    cl = MyClient(('', 3000))
+    cl = TestClient(('127.0.0.1', 3000))
     while True:
-        cl.send(b'')
+        cl.send(bytes(input('You: '), encoding='utf-8')) # sending text to server
         cl.proceed()
 ```
 
 ## Result
+
 Server output:
 ```
-[INFO] Connected client with address: ('127.0.0.1', 39652)
-[INFO] Received b'Test message'
-[INFO] Sent data b'Test message'
-[INFO] Received b'1234'
-[INFO] Sent data b'1234'
-[INFO] Received b'Hi'
-[INFO] Sent data b'Hi'
-[INFO] Disconnect client with address: ('127.0.0.1', 39652)
+Connected client ('127.0.0.1', 43102)
+Received data: b'Test message 123'
+Sent data: b'Test message 123'
+Received data: b'\xd0\x94\xd1\x80\xd1\x83\xd0\xb3\xd0\xbe\xd0\xb5 \xd1\x81\xd0\xbe\xd0\xbe\xd0\xb1\xd1\x89\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5'
+Sent data: b'\xd0\x94\xd1\x80\xd1\x83\xd0\xb3\xd0\xbe\xd0\xb5 \xd1\x81\xd0\xbe\xd0\xbe\xd0\xb1\xd1\x89\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5'
+Disconnected client ('127.0.0.1', 43102)
 ^C
 ```
 
 Client output:
 ```
-You: Test message
-Server: b'Test message'
-You: 1234
-Server: b'1234'
-You: Hi
-Server: b'Hi'
+You: Test message 123
+Server: b'Test message 123'
+You: Другое сообщение
+Server: b'\xd0\x94\xd1\x80\xd1\x83\xd0\xb3\xd0\xbe\xd0\xb5 \xd1\x81\xd0\xbe\xd0\xbe\xd0\xb1\xd1\x89\xd0\xb5\xd0\xbd\xd0\xb8\xd0\xb5'
 You: ^C
 ```
