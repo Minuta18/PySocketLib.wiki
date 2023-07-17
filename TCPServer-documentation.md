@@ -1,29 +1,50 @@
 # TCPServer documentation 
 
-### `connect_client` reloading
-Args: `sock: socket.socket`
+`TCPServer` - Socket server which works on TCP protocol
+![Image from wikipedia: https://en.wikipedia.org/wiki/Transmission_Control_Protocol#/media/File:TCP_CLOSE.svg](https://en.wikipedia.org/wiki/Transmission_Control_Protocol#/media/File:TCP_CLOSE.svg)
 
-Returns: `ConnectedClient` instance
+## Method list
 
-### `disconnect_client` reloading
-Args: `client: ConnectedClient`
+### __init__(addr: tuple, package_size: int=1024)
+Constructor. Args meaning:
+`addr` - tuple with addr and port. use use_ipv6=True, to use ipv6 protocol
+`package_size` - max number of bytes in one package 1024 by default
 
-Returns: None
+### __del__
+Destructor
 
-### `on_receive` reloading
-Args: `data: bytes, client: ConnectedClient`
+### _connect_client(sock: socket.socket) -> ConnectedTCPClient
+Connects client by socket. Args:
+`sock` - socket to connect
+**Warning:** internal function
 
-Returns: `bytes` instance 
+### _disconnect_client(client: ConnectedTCPClient)
+Disconnects client. Args:
+`client` - connected client
+**Warning:** internal function
 
-### `on_send` reloading
-Args: `client: ConnectedClient`
+### send(data: bytes, client: ConnectedTCPClient) -> Message
+Send information to connected client. Return message. Args:
+`data` - information to send
+`client` - connected client
 
-Returns: `bytes` instance
+### proceed()
+Updates server.
 
-## IPv6 support
-To use IPv6 you need host, port, flowinfo, scope_id:
+### get_addr() -> tuple
+Returns address and port.
 
-```python
-server = MyServer(('', 3000, 0, 0)) # IPv6 server
-cl = MyClient(('', 3000, 0, 0)) # IPv6 client
-```
+### get_messages() -> list[Message]
+Returns list of all saved messages.
+
+### get_messages_from_clients() -> list[Message]
+Returns all saved messages sent to server
+
+### get_messages_from_server() -> list[Message]
+Returns all saved messages sent to clients
+
+### clear_messages()
+Removes saved messages
+
+### get_client_by_addr(addr: tuple) -> ConnectedTCPClient
+Returns connected clients by given address
