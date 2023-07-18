@@ -2,7 +2,7 @@
 
 `TCPServer` - Socket server which works on TCP protocol
 
-![Image from wikipedia](examples/tcp.png)
+[[examples/tcp.png]]
 
 ## Method list
 
