@@ -2,8 +2,6 @@
 
 `TCPServer` - Socket server which works on TCP protocol
 
-[[./examples/tcp.png]]
-
 ## Method list
 
 ### `__init__(addr: tuple, package_size: int=1024)`
