@@ -49,3 +49,18 @@ Removes saved messages
 
 ### `get_client_by_addr(addr: tuple) -> ConnectedTCPClient`
 Returns connected clients by given address
+
+### `on_send(data: bytes) -> bytes`
+Edit data to send
+
+### `on_receive(data: bytes) -> bytes`
+Edit received data
+
+### `on_disconnect(client: ConnectedTCPClient)`
+Actions to do when client disconnects
+
+### `on_connect(client: ConnectedTCPClient)`
+Actions to do when client connects
+
+### `get_date()`
+Returns time to set it in messages
