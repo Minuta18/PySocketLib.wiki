@@ -3,6 +3,7 @@
 `TCPServer` - Socket server which works on TCP protocol
 
 ![Image from wikipedia](https://en.wikipedia.org/wiki/Transmission_Control_Protocol#/media/File:TCP_CLOSE.svg)
+<img src="https://en.wikipedia.org/wiki/Transmission_Control_Protocol#/media/File:TCP_CLOSE.svg">
 
 ## Method list
 
