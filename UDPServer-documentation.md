@@ -4,7 +4,7 @@
 
 ## Method list
 
-### `__init__(addr: tuple, package_size: int=1024)`
+### `__init__(addr: tuple, package_size: int=1024, use_ipv6=False)`
 Constructor. Args meaning:
 - `addr` - tuple with addr and port. use use_ipv6=True, to use ipv6 protocol
 - `package_size` - max number of bytes in one package 1024 by default
@@ -12,17 +12,21 @@ Constructor. Args meaning:
 ### `__del__`
 Destructor
 
-### `_connect_client(sock: socket.socket) -> ConnectedTCPClient`
+### `_connect_client(client: ConnectedUDPClient) -> ConnectedUDPClient`
 Connects client by socket. Args:
-`- sock` - socket to connect
-**Warning:** internal function
+`- client` - UDP client
+*Warning:** internal function
 
-### `_disconnect_client(client: ConnectedTCPClient)`
+### `_disconnect_client(client: ConnectedUDPClient)`
 Disconnects client. Args:
 - `client` - connected client
+This function need to be used manually: 
+```python
+YourServer._disconnect_client(...)
+```
 **Warning:** internal function
 
-### `send(data: bytes, client: ConnectedTCPClient) -> Message`
+### `send(data: bytes, client: ConnectedUDPClient) -> Message`
 Send information to connected client. Return message. Args:
 - `data` - information to send
 - `client` - connected client
