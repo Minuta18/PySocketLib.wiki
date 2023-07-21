@@ -66,3 +66,11 @@ Actions to do when client connects
 
 ### `get_date()`
 Returns time to set it in messages
+
+## Variables list
+
+### `_clients`
+`_clients` - list of clients
+
+### `_addr`
+`_addr` - tuple with ip address and port
