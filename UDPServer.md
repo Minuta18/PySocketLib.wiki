@@ -1,4 +1,4 @@
-# UDPServer documentation 
+# UDPServer
 
 `UDPServer` - Socket server which works on UDP protocol
 
