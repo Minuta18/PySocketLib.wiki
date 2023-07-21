@@ -1,4 +1,4 @@
-# TCPServer documentation 
+# TCPServer
 
 `TCPServer` - Socket server which works on TCP protocol
 
