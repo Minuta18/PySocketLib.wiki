@@ -18,7 +18,7 @@ Updates server.
 ### `get_messages() -> list[Message]`
 Returns list of all saved messages.
 
-### `get_messages_from_clients() -> list[Message]`
+### `get_messages_from_client() -> list[Message]`
 Returns all saved messages sent to server
 
 ### `get_messages_from_server() -> list[Message]`
